@@ -2346,7 +2346,7 @@ h1, h2, h3 { text-wrap: balance; }
     });
     if (ordem.length < 2) return map(list, projectCard);
     return map(ordem, function (g) {
-      return '<h3 class="projects-group-head">' + esc(g) + "</h3>" +
+      return '<h3 class="projects-group-head" hidden>' + esc(g) + "</h3>" +
         map(list.filter(function (p) { return (p.grupo || "Outros") === g; }), projectCard);
     });
   }
@@ -2414,13 +2414,13 @@ h1, h2, h3 { text-wrap: balance; }
       var cur = null, curVis = 0;
       Array.prototype.forEach.call(grid.children, function (el) {
         if (el.classList.contains("projects-group-head")) {
-          if (cur) cur.hidden = curVis === 0;
+          if (cur) cur.hidden = tag === "all" || curVis === 0;
           cur = el; curVis = 0;
         } else if (cur && !el.hidden) {
           curVis += 1;
         }
       });
-      if (cur) cur.hidden = curVis === 0;
+      if (cur) cur.hidden = tag === "all" || curVis === 0;
       grid.classList.toggle("is-single", shown === 1);
       updateStatus(shown);
       grid.classList.remove("is-filtering");
