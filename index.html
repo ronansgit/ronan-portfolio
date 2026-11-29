@@ -687,7 +687,7 @@ h1, h2, h3 { text-wrap: balance; }
     gap: 0.5rem; flex: 1; min-height: 120px;
   }
   .projects-grid.is-single .project-thumbs img {
-    width: 100%; height: 100%; object-fit: cover;
+    width: 100%; height: 100%; object-fit: contain;
     border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--paper-2);
   }
   .projects-grid.is-single .project-body { justify-content: center; padding: 1rem 1.25rem 1rem 0; }
@@ -1839,6 +1839,56 @@ h1, h2, h3 { text-wrap: balance; }
           "Painel gerencial com KPIs de status, projeto destaque com regra escrita, storytelling de sobrecarga e blocos de lead time."
         ],
         learning: "Painel de monitoramento responde pergunta recorrente ('como está o fluxo hoje?'), não uma pergunta única: o valor está nos slicers e nas regras explícitas — como a do projeto destaque — que tiram a decisão da interpretação de quem lê."
+      }
+    },
+    {
+      slug: "inteligencia-de-pedidos",
+      name: "Inteligência de Pedidos · Performance Logística",
+      category: "Análise de Dados · Logística e Distribuição",
+      grupo: "Dados · Power BI",
+      hue: 255,
+      cover: "os",
+      coverImg: "imagens/logistica-capa.webp",
+      coverAlt: "Capa do projeto Inteligência de Pedidos com caminhão e título sobre desempenho logístico",
+      imgs: [
+        { src: "imagens/logistica-capa.webp", cap: "Capa ilustrativa do projeto; o botão Acessar faz parte da imagem" },
+        { src: "imagens/logistica-fretes.webp", cap: "Power Query: consulta fFretes com dados fictícios de pedidos e entregas" },
+        { src: "imagens/logistica-veiculos.webp", cap: "Power Query: cadastro de veículos com placas fictícias" },
+        { src: "imagens/logistica-metas.webp", cap: "Power Query: metas dos indicadores OTIF, On-Time e In Full" },
+        { src: "imagens/logistica-modelo.webp", cap: "Modelo de dados: fFretes, veículos, calendário e metas" },
+        { src: "imagens/logistica-dashboard.webp", cap: "Dashboard de pedidos: indicadores, evolução, prazos e devoluções", feat: true }
+      ],
+      stack: ["Power BI"],
+      real: true,
+      note: "Projeto autoral · dados fictícios",
+      summary: "Painel em Power BI para responder como estão os pedidos, reunindo volume, prazos, devoluções e distribuição geográfica em uma visão logística.",
+      problem: "Como acompanhar a situação dos pedidos e identificar atrasos e devoluções em uma visão integrada do desempenho logístico?",
+      solution: "Consultas no Power Query e modelo de dados no Power BI alimentam um painel com indicadores de pedidos, prazo e devolução, além de análises por período, estado e motivo.",
+      results: [
+        { v: "8.026", l: "pedidos no recorte de 2020 exibido no painel" },
+        { v: "46,97%", l: "taxa de atraso no recorte de 2020 exibido" },
+        { v: "937", l: "pedidos devolvidos no recorte de 2020 exibido" }
+      ],
+      facts: [
+        ["Origem", "Projeto autoral · dados fictícios"],
+        ["Recorte exibido", "Ano de 2020 · todos os meses"],
+        ["Estrutura", "fFretes, dVeiculo, dCalendario e dMetas"],
+        ["Tecnologias", "Power BI · Power Query"]
+      ],
+      details: {
+        context: "Projeto autoral com dados fictícios para responder à pergunta: como estão os pedidos? A tela apresentada mostra o recorte de 2020, com todos os meses selecionados.",
+        goals: [
+          "Acompanhar o volume de pedidos e os indicadores OCT, On-Time, OTIF e In Full.",
+          "Comparar a evolução dos pedidos por mês e ano e sua distribuição por estado.",
+          "Visualizar entregas no prazo e atrasadas, além de devoluções por estado e por motivo."
+        ],
+        delivered: [
+          "Consultas no Power Query para o controle de fretes, cadastro de veículos e metas dos indicadores.",
+          "Modelo no Power BI com fFretes, dVeiculo, dCalendario e dMetas.",
+          "Indicadores de volume de pedidos, Order Cycle Time, On-Time, OTIF e In Full.",
+          "Gráficos de pedidos por mês, ano e estado; devoluções por estado e motivo; pedidos no prazo e atrasados com taxa de atraso."
+        ],
+        learning: "Uma visão integrada permite relacionar volume, prazos e devoluções no mesmo recorte, sem confundir os números demonstrativos com resultados de uma operação real."
       }
     }
   ];
