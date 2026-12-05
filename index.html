@@ -639,17 +639,14 @@ h1, h2, h3 { text-wrap: balance; }
 .project:hover { border-color: var(--line-2); transform: translateY(-3px); box-shadow: var(--shadow-card); }
 .project.is-new { animation: rise 0.55s var(--ease) both; animation-delay: calc(var(--i, 0) * 70ms); }
 .project-body { display: flex; flex-direction: column; gap: 0.95rem; padding: 0 0.75rem; flex: 1; }
-.project-meta { display: flex; justify-content: space-between; gap: 1rem; font-family: var(--f-mono); font-size: var(--fs-xs); color: var(--ink-3); letter-spacing: 0.02em; }
 .project h3 { font-weight: 600; font-size: var(--fs-xl); line-height: 1.15; letter-spacing: -0.02em; }
 .project-summary { color: var(--ink-2); font-size: 0.9375rem; max-width: 56ch; }
-.project-ps { display: grid; grid-template-columns: 1fr; gap: 1rem; font-size: var(--fs-sm); color: var(--ink-2); }
-.project-ps b { display: block; font-size: var(--fs-xs); font-weight: 600; color: var(--ink-3); margin-bottom: 0.2rem; }
 .results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); margin-top: auto; }
 .results > div { padding: 0.9rem 0.75rem 0 0; }
 .results > div + div { padding-left: 0.75rem; border-left: 1px solid var(--line); }
 .results strong { display: block; font-weight: 600; font-size: 1.3rem; line-height: 1.1; letter-spacing: -0.01em; color: var(--ink); font-variant-numeric: tabular-nums; }
 .results span { display: block; margin-top: 0.35rem; font-size: 0.75rem; line-height: 1.35; color: var(--ink-2); }
-.project-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem 1rem; margin-top: 0.25rem; }
+.project-foot { display: flex; align-items: center; margin-top: auto; padding-top: 0.25rem; }
 .project-open {
   display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 1rem;
   border-radius: var(--radius-sm); border: 1px solid var(--line-2); background: transparent;
@@ -669,7 +666,6 @@ h1, h2, h3 { text-wrap: balance; }
 @media (min-width: 641px) {
   .filters { flex-wrap: wrap; overflow-x: visible; margin-inline: 0; padding-inline: 0; }
   .filter { flex: 0 1 auto; }
-  .project-ps { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .project .cover { --ar: 2 / 1; }
   .results strong { font-size: 1.375rem; }
 }
@@ -680,16 +676,7 @@ h1, h2, h3 { text-wrap: balance; }
     grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     gap: clamp(1rem, 2vw, 2.5rem); align-items: stretch; padding: 0.75rem;
   }
-  .projects-grid.is-single .project .cover { aspect-ratio: auto; min-height: 440px; }
-  .projects-grid.is-single .project-media { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
-  .projects-grid.is-single .project-thumbs {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr);
-    gap: 0.5rem; flex: 1; min-height: 120px;
-  }
-  .projects-grid.is-single .project-thumbs img {
-    width: 100%; height: 100%; object-fit: contain;
-    border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--paper-2);
-  }
+  .projects-grid.is-single .project-media { min-width: 0; }
   .projects-grid.is-single .project-body { justify-content: center; padding: 1rem 1.25rem 1rem 0; }
 }
 
@@ -1092,9 +1079,9 @@ h1, h2, h3 { text-wrap: balance; }
 .dialog-close:hover { background: var(--ink); color: var(--paper); transform: rotate(90deg); }
 .dialog-close svg { width: 14px; height: 14px; }
 .dialog-hero { display: grid; grid-template-columns: 1fr; gap: 1rem; align-items: end; padding: clamp(1.5rem, 1rem + 2vw, 3rem); }
-.dialog-hero h2 { margin-top: 0.75rem; font-weight: 600; font-size: clamp(1.9rem, 1.4rem + 2vw, 3.1rem); line-height: 1.05; letter-spacing: -0.025em; }
-.dialog-hero p { color: var(--ink-2); font-size: var(--fs-md); }
-.dialog-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding: 0 clamp(1.5rem, 1rem + 2vw, 3rem) 2rem; }
+.dialog-hero h2 { font-weight: 600; font-size: clamp(1.9rem, 1.4rem + 2vw, 3.1rem); line-height: 1.05; letter-spacing: -0.025em; }
+.dialog-note { padding: 2rem clamp(1.5rem, 1rem + 2vw, 3rem) 0; }
+.dialog-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding: 1rem clamp(1.5rem, 1rem + 2vw, 3rem) 0; }
 .dialog-facts > div { padding-top: 0.75rem; border-top: 1px solid var(--line-2); }
 .dialog-facts dt { font-size: var(--fs-xs); font-weight: 600; color: var(--ink-3); }
 .dialog-facts dd { margin-top: 0.25rem; font-size: var(--fs-sm); }
@@ -1102,8 +1089,6 @@ h1, h2, h3 { text-wrap: balance; }
 .dialog-cover .cover { --ar: 4 / 3; }
 .cover--img { aspect-ratio: auto; }
 .cover--img img { display: block; width: 100%; height: auto; }
-.projects-grid.is-single .project .cover--img { min-height: 0; }
-.project-thumbs { display: none; }
 .dialog-gallery { display: grid; grid-template-columns: 1fr; gap: 1rem; padding: 0 clamp(1.5rem, 1rem + 2vw, 3rem); }
 .dialog-gallery figure { margin: 0; display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
 .dialog-gallery img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; object-position: 50% 50%; border: 1px solid var(--line-2); border-radius: var(--radius-sm); background: var(--paper-2); }
@@ -1113,11 +1098,9 @@ h1, h2, h3 { text-wrap: balance; }
 .gallery-zoom, .gallery-thumb { display: block; width: 100%; padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; }
 .gallery-thumb { cursor: pointer; }
 .gallery-thumb[aria-pressed="true"] img { outline: 3px solid var(--accent); outline-offset: -3px; }
-.gallery-zoom:focus-visible, .gallery-thumb:focus-visible, .gallery-arrow:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-.gallery-controls { display: flex; align-items: center; justify-content: center; gap: 1rem; }
-.gallery-arrow { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line-2); border-radius: 50%; background: var(--card); color: var(--ink); font-size: 1.5rem; line-height: 1; cursor: pointer; }
-.gallery-arrow:hover { background: var(--ink); color: var(--paper); }
-.gallery-position { min-width: 4rem; text-align: center; font-family: var(--f-mono); font-size: var(--fs-sm); color: var(--ink-2); }
+.gallery-zoom:focus-visible, .gallery-thumb:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.gallery-feature-media { position: relative; min-width: 0; }
+.gallery-dots { display: none; }
 [data-zoom] { cursor: zoom-in; }
 .lightbox { border: 0; background: transparent; padding: 0; width: 100vw; height: 100vh; max-width: 100vw; max-height: 100vh; overflow: hidden; }
 .lightbox[open] { display: grid; place-items: center; }
@@ -1136,10 +1119,15 @@ h1, h2, h3 { text-wrap: balance; }
 .d-block .results strong { font-size: 1.75rem; }
 .d-block .results span { font-size: var(--fs-sm); }
 .dialog-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; padding: 1.25rem clamp(1.5rem, 1rem + 2vw, 3rem) clamp(1.5rem, 1rem + 2vw, 2.5rem); border-top: 1px solid var(--line); }
-.dialog-nav .btn { flex: 1 1 100%; }
+.dialog-nav .btn { flex: 1 1 100%; min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; line-height: 1.35; }
+.dialog-nav .btn--next { margin-left: auto; }
 .dialog-nav .btn svg.flip { transform: scaleX(-1); }
 .dialog-nav .btn:hover svg.flip { transform: scaleX(-1) translateX(3px); }
 
+/* Duas colunas reduzem a rolagem sem esconder miniaturas ou exigir gesto lateral. */
+@media (max-width: 640px) {
+  .project-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+}
 @media (min-width: 641px) {
   .project-dialog {
     width: min(1040px, calc(100% - 2rem)); max-width: calc(100% - 6px - 2em); height: fit-content;
@@ -1154,7 +1142,18 @@ h1, h2, h3 { text-wrap: balance; }
   .dialog-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (min-width: 961px) {
-  .dialog-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; }
+  .project-gallery > figure:not(.feat) { display: none; }
+  /* Altura reservada para manter a imagem e os indicadores no campo de visão. */
+  .project-gallery figure.feat img { height: min(50vh, 520px); aspect-ratio: auto; }
+  .gallery-dots {
+    position: absolute; bottom: 0.75rem; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; padding: 0 0.125rem; border-radius: 999px;
+    background: rgba(10, 15, 22, 0.88); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  }
+  .gallery-dot { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+  .gallery-dot::before { content: ""; width: 11px; height: 11px; border: 2px solid #fff; border-radius: 50%; }
+  .gallery-dot[aria-pressed="true"]::before { background: #fff; }
+  .gallery-dot:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
   .dialog-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .d-block { grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 1.5rem; }
 }
@@ -1706,9 +1705,7 @@ h1, h2, h3 { text-wrap: balance; }
       imgs: [
         { src: "imagens/base-dados.webp", cap: "Base bruta: 1.400 OS no Excel (tblOSCrua)" },
         { src: "imagens/power-query.webp", cap: "Tratamentos no Power Query (código M)" },
-        { src: "imagens/power-query-dcalendario.webp", cap: "Tabela dCalendário gerada em M" },
         { src: "imagens/power-pivot-relacionamentos.webp", cap: "Relacionamento no Power Pivot (Data Emissão → Data)" },
-        { src: "imagens/tbl-dinamicas.webp", cap: "Tabelas dinâmicas e redações de storytelling" },
         { src: "imagens/dashboard.webp", cap: "Resultado: dashboard narrativo", feat: true }
       ],
       stack: ["Excel"],
@@ -1756,11 +1753,8 @@ h1, h2, h3 { text-wrap: balance; }
       imgs: [
         { src: "imagens/pdca-base-planejamento.webp", cap: "Base Planejamento: causa, tipo, peso 0–10, mês e meta de gasto" },
         { src: "imagens/pdca-base-execucao.webp", cap: "Base Execução: ação, responsável, início, prazo e término" },
-        { src: "imagens/pdca-base-verificacao.webp", cap: "Base Verificação: plano de ação, término real e status" },
-        { src: "imagens/pdca-base-acao.webp", cap: "Base Ação: gasto real por causa e relação com a meta" },
         { src: "imagens/pdca-power-query.webp", cap: "Tratamento das bases no Power Query (tPlanejamentos)" },
         { src: "imagens/pdca-relacionamentos.webp", cap: "Relacionamentos no Power Pivot: tPlanejamentos → tAção, tVerificação e tExecução" },
-        { src: "imagens/pdca-tabelas-dinamicas.webp", cap: "Análises com tabelas dinâmicas sobre o modelo" },
         { src: "imagens/pdca-dashboard.webp", cap: "Resultado: dashboard gerencial do ciclo PDCA 2025", feat: true }
       ],
       stack: ["Excel"],
@@ -1807,12 +1801,10 @@ h1, h2, h3 { text-wrap: balance; }
       coverImg: "imagens/kanban-dashboard.webp",
       coverAlt: "Painel de controle de projetos e desempenho com KPIs de lead time, status e carga por colaborador",
       imgs: [
-        { src: "imagens/kanban-base-atividades.webp", cap: "Base Atividades no Excel: projeto, atividade, tipo, participante, datas e situação" },
         { src: "imagens/kanban-quadro.webp", cap: "Quadro Kanban no Excel: colunas Aguardando, Em Andamento e Concluído" },
         { src: "imagens/kanban-power-query.webp", cap: "Tratamento no Power Query: 5 consultas (tAtividades, tUsuarios, tProjetos, dCalendario, Projetos_Resumo)" },
         { src: "imagens/kanban-relacionamentos.webp", cap: "Relacionamentos no Power Pivot: tAtividades → dCalendario, tProjetos, tUsuarios e Projetos_Resumo" },
         { src: "imagens/kanban-dax.webp", cap: "Medidas DAX: % de conclusão, situações, lead time médio e total de atividades" },
-        { src: "imagens/kanban-tabelas-dinamicas.webp", cap: "Análises com tabelas dinâmicas sobre o modelo" },
         { src: "imagens/kanban-dashboard.webp", cap: "Resultado: painel de gestão de projetos e desempenho", feat: true }
       ],
       stack: ["Excel"],
@@ -1860,10 +1852,8 @@ h1, h2, h3 { text-wrap: balance; }
       coverAlt: "Capa do projeto Inteligência de Pedidos com caminhão e título sobre desempenho logístico",
       imgs: [
         { src: "imagens/logistica-fretes.webp", cap: "Power Query: consulta fFretes com dados fictícios de pedidos e entregas" },
-        { src: "imagens/logistica-veiculos.webp", cap: "Power Query: cadastro de veículos com placas fictícias" },
         { src: "imagens/logistica-metas.webp", cap: "Power Query: metas dos indicadores OTIF, On-Time e In Full" },
         { src: "imagens/logistica-modelo.webp", cap: "Modelo de dados: fFretes, veículos, calendário e metas" },
-        { src: "imagens/logistica-capa.webp", cap: "Capa ilustrativa do projeto; o botão Acessar faz parte da imagem" },
         { src: "imagens/logistica-dashboard.webp", cap: "Dashboard de pedidos: indicadores, evolução, prazos e devoluções", feat: true }
       ],
       stack: ["Power BI"],
@@ -1911,7 +1901,6 @@ h1, h2, h3 { text-wrap: balance; }
       imgs: [
         { src: "imagens/receita-metas.webp", cap: "Painel de metas: atingimento por vendedor, equipe, supervisor e gerente" },
         { src: "imagens/receita-filtros.webp", cap: "Filtragem dinâmica do painel por anos e meses" },
-        { src: "imagens/receita-capa.webp", cap: "Capa ilustrativa do projeto; o botão Acessar agora faz parte da imagem" },
         { src: "imagens/receita-dashboard.webp", cap: "Painel de receita: evolução, meta e distribuição por produto, cliente e localização", feat: true }
       ],
       stack: ["Power BI"],
@@ -2368,25 +2357,13 @@ h1, h2, h3 { text-wrap: balance; }
     }) + "</div>";
   }
 
-  function thumbs(p) {
-    if (!p.imgs) return "";
-    return '<div class="project-thumbs" aria-label="Evidências do case (clique para ampliar)">' + map(p.imgs, function (g) {
-      return '<img src="' + esc(g.src) + '" alt="' + esc(g.cap) + '" loading="lazy" decoding="async" data-zoom="' + esc(g.src) + '">';
-    }) + "</div>";
-  }
-
   function projectCard(p) {
     return '<article class="project" data-slug="' + esc(p.slug) + '" data-stack="' + esc(p.stack.join("|")) + '">' +
-      '<div class="project-media">' + cover(p) + thumbs(p) + "</div>" +
+      '<div class="project-media">' + cover(p) + "</div>" +
       '<div class="project-body">' +
-        '<p class="project-meta"><span>' + esc(p.category) + "</span><span>" + esc(p.real ? "Projeto autoral" : DEMO_LABEL) + "</span></p>" +
         "<h3>" + esc(p.name) + "</h3>" +
         '<p class="project-summary">' + esc(p.summary) + "</p>" +
-        '<div class="project-ps"><p><b>Problema</b>' + esc(p.problem) + "</p><p><b>Solução</b>" + esc(p.solution) + "</p></div>" +
-        '<ul class="chips" aria-label="Tecnologias utilizadas">' + map(p.stack, function (t) { return '<li class="chip chip-mono">' + esc(t) + "</li>"; }) + "</ul>" +
-        resultsHtml(p) +
-        '<div class="project-foot">' + (p.real ? (p.note ? '<span class="demo-note">' + esc(p.note) + "</span>" : "<span></span>") : '<span class="demo-note">Dados e métricas ilustrativos</span>') +
-          '<button class="project-open" type="button" data-project="' + esc(p.slug) + '" aria-haspopup="dialog">Ver estudo de caso ' + icon("arrow") + "</button></div>" +
+        '<div class="project-foot"><button class="project-open" type="button" data-project="' + esc(p.slug) + '" aria-haspopup="dialog" aria-label="Ver estudo de caso: ' + esc(p.name) + '">Ver estudo de caso ' + icon("arrow") + "</button></div>" +
       "</div></article>";
   }
 
@@ -2546,9 +2523,11 @@ h1, h2, h3 { text-wrap: balance; }
     if (!ordered.length) return "";
     var first = ordered[0];
     return '<div class="dialog-gallery project-gallery" aria-label="Imagens do projeto">' +
-      '<figure class="feat"><button class="gallery-zoom" type="button" data-zoom="' + esc(first.src) + '" aria-label="Ampliar imagem em destaque"><img src="' + esc(first.src) + '" alt="' + esc(first.cap) + '" loading="lazy" decoding="async"></button>' +
-      '<figcaption class="gallery-caption" aria-live="polite">' + esc(first.cap) + '</figcaption>' +
-      (ordered.length > 1 ? '<div class="gallery-controls" aria-label="Navegação entre imagens"><button class="gallery-arrow" type="button" data-gallery-step="-1" aria-label="Imagem anterior">‹</button><span class="gallery-position" aria-live="polite">1 / ' + ordered.length + '</span><button class="gallery-arrow" type="button" data-gallery-step="1" aria-label="Próxima imagem">›</button></div>' : "") + '</figure>' +
+      '<figure class="feat"><div class="gallery-feature-media"><button class="gallery-zoom" type="button" data-zoom="' + esc(first.src) + '" aria-label="Ampliar imagem em destaque"><img src="' + esc(first.src) + '" alt="' + esc(first.cap) + '" loading="lazy" decoding="async"></button>' +
+      (ordered.length > 1 ? '<div class="gallery-dots" role="group" aria-label="Selecionar imagem do projeto">' + map(ordered, function (g, i) {
+        return '<button class="gallery-dot" type="button" data-gallery-dot="' + i + '" aria-label="Mostrar imagem ' + (i + 1) + ': ' + esc(g.cap) + '" title="' + esc(g.cap) + '" aria-pressed="' + (i === 0) + '"></button>';
+      }) + '</div>' : '') + '</div>' +
+      '<figcaption class="gallery-caption" aria-live="polite">' + esc(first.cap) + '</figcaption></figure>' +
       map(ordered, function (g, i) {
         return '<figure><button class="gallery-thumb" type="button" data-gallery-index="' + i + '" data-src="' + esc(g.src) + '" aria-label="Mostrar imagem ' + (i + 1) + ': ' + esc(g.cap) + '" aria-pressed="' + (i === 0) + '"><img src="' + esc(g.src) + '" alt="" loading="lazy" decoding="async"></button><figcaption>' + esc(g.cap) + '</figcaption></figure>';
       }) + '</div>';
@@ -2557,42 +2536,38 @@ h1, h2, h3 { text-wrap: balance; }
   function selectGalleryImage(galleryEl, index) {
     var thumbs = $$("[data-gallery-index]", galleryEl);
     if (!thumbs.length) return;
-    index = (index + thumbs.length) % thumbs.length;
+    if (index < 0 || index >= thumbs.length) return;
     var selected = thumbs[index], caption = $("figcaption", selected.parentNode).textContent;
     var zoom = $(".gallery-zoom", galleryEl), img = $("img", zoom);
     img.src = selected.getAttribute("data-src");
     img.alt = caption;
     zoom.setAttribute("data-zoom", selected.getAttribute("data-src"));
     $(".gallery-caption", galleryEl).textContent = caption;
-    var position = $(".gallery-position", galleryEl);
-    if (position) position.textContent = (index + 1) + " / " + thumbs.length;
     thumbs.forEach(function (b, i) { b.setAttribute("aria-pressed", String(i === index)); });
+    $$("[data-gallery-dot]", galleryEl).forEach(function (b, i) { b.setAttribute("aria-pressed", String(i === index)); });
   }
 
   function fillProject(idx) {
     var p = PROJECTS[idx], d = p.details;
-    var prev = PROJECTS[(idx + PROJECTS.length - 1) % PROJECTS.length];
-    var next = PROJECTS[(idx + 1) % PROJECTS.length];
+    var prev = idx > 0 ? PROJECTS[idx - 1] : null;
+    var next = idx < PROJECTS.length - 1 ? PROJECTS[idx + 1] : null;
     var block = function (title, body) { return '<section class="d-block"><h3>' + title + "</h3><div>" + body + "</div></section>"; };
     var fact = function (k, v) { return "<div><dt>" + k + "</dt><dd>" + esc(v) + "</dd></div>"; };
     dialogContent.innerHTML =
-      '<div class="dialog-bar"><span>Estudo de caso · ' + esc(p.category) + '</span>' +
+      '<div class="dialog-bar"><span>Estudo de caso</span>' +
         '<button class="dialog-close" type="button" aria-label="Fechar estudo de caso">' + icon("close") + "</button></div>" +
-      '<div class="dialog-hero"><div><span class="demo-note">' + esc(p.real ? (p.note || "Projeto autoral") : DEMO_LABEL + " · dados fictícios") + "</span>" +
-        '<h2 id="dialog-title">' + esc(p.name) + "</h2></div><p>" + esc(p.summary) + "</p></div>" +
-      '<dl class="dialog-facts">' + (p.facts ? map(p.facts, function (f) { return fact(f[0], f[1]); }) : fact("Cliente (fictício)", p.client) + fact("Duração estimada", p.duration) + fact("Área", p.category.split("·")[1] ? p.category.split("·")[1].trim() : p.category) + fact("Tecnologias", p.stack.join(", "))) + "</dl>" +
+      '<div class="dialog-hero"><h2 id="dialog-title">' + esc(p.name) + "</h2></div>" +
       (p.imgs ? gallery(p) : '<div class="dialog-cover">' + cover(p) + "</div>") +
+      '<p class="dialog-note demo-note">' + esc(p.real ? (p.note || "Projeto autoral") : DEMO_LABEL + " · dados fictícios") + '</p>' +
+      '<dl class="dialog-facts">' + (p.facts ? map(p.facts, function (f) { return fact(f[0], f[1]); }) : fact("Cliente (fictício)", p.client) + fact("Duração estimada", p.duration) + fact("Área", p.category.split("·")[1] ? p.category.split("·")[1].trim() : p.category) + fact("Tecnologias", p.stack.join(", "))) + "</dl>" +
       '<div class="dialog-body">' +
-        block("Contexto e desafio", "<p>" + esc(d.context) + "</p><p><strong>Problema:</strong> " + esc(p.problem) + "</p>") +
-        block("Objetivos", listHtml(d.goals)) +
-        block("O que foi construído", listHtml(d.delivered)) +
-        block("Solução", "<p>" + esc(p.solution) + "</p>") +
+        block("Contexto e desafio", "<p>" + esc(p.problem) + "</p>") +
+        block("Solução e desenvolvimento", "<p>" + esc(p.solution) + "</p>" + listHtml(d.delivered)) +
         block("Resultados", resultsHtml(p) + (p.real ? "" : '<span class="demo-note">Números ilustrativos</span>')) +
-        block("Aprendizado", "<p>" + esc(d.learning) + "</p>") +
       "</div>" +
       '<nav class="dialog-nav" aria-label="Navegar entre os cases">' +
-        '<button class="btn btn-ghost" type="button" data-project="' + esc(prev.slug) + '">' + icon("arrow", "flip") + " " + esc(prev.name) + "</button>" +
-        '<button class="btn btn-ghost" type="button" data-project="' + esc(next.slug) + '">' + esc(next.name) + " " + icon("arrow") + "</button>" +
+        (prev ? '<button class="btn btn-ghost" type="button" data-project="' + esc(prev.slug) + '">' + icon("arrow", "flip") + " Anterior: " + esc(prev.name) + "</button>" : "") +
+        (next ? '<button class="btn btn-ghost btn--next" type="button" data-project="' + esc(next.slug) + '">Próximo: ' + esc(next.name) + " " + icon("arrow") + "</button>" : "") +
       "</nav>";
     dialogContent.scrollTop = 0;
   }
@@ -2635,12 +2610,10 @@ h1, h2, h3 { text-wrap: balance; }
       var t = e.target;
       if (dialog && dialog.contains(t)) {
         if (t === dialog || t.closest(".dialog-close")) { closeProject(); return; }
-        var thumb = t.closest("[data-gallery-index]"), step = t.closest("[data-gallery-step]");
-        if (thumb || step) {
-          var galleryEl = (thumb || step).closest(".project-gallery");
-          var current = $('[data-gallery-index][aria-pressed="true"]', galleryEl);
-          var index = thumb ? Number(thumb.getAttribute("data-gallery-index")) : Number(current.getAttribute("data-gallery-index")) + Number(step.getAttribute("data-gallery-step"));
-          selectGalleryImage(galleryEl, index);
+        var thumb = t.closest("[data-gallery-index]"), dot = t.closest("[data-gallery-dot]");
+        if (thumb || dot) {
+          var control = thumb || dot;
+          selectGalleryImage(control.closest(".project-gallery"), Number(control.getAttribute(thumb ? "data-gallery-index" : "data-gallery-dot")));
           return;
         }
         var nav = t.closest("[data-project]");
